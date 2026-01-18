@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.10)
+project(CS5330_Project1)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED True ON)
+
+find_package(OpenCV REQUIRED)
+include_directories(${OpenCV_INCLUDE_DIRS})
+include_directories(${PROJECT_SOURCE_DIR}/include)
+add_executable(imgDisplay src/imgDisplay.cpp)
+target_link_libraries(imgDisplay ${OpenCV_LIBS})
+set_target_properties(imgDisplay PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/bin
+    )
